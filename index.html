@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ramanathan Swaminathan — ML Systems &amp; Distributed Software Engineering</title>
+  <meta name="description" content="Portfolio of Ramanathan Swaminathan (Georgia Tech M.S. CS, DISL Graduate Researcher): LLM post-training, safety & inference systems, and fault-tolerant distributed software engineering." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">Ramanathan Swaminathan</a>
+      <nav aria-label="Primary">
+        <a href="#ml-track">ML / AI</a>
+        <a href="#swe-track">SWE / Systems</a>
+        <a href="#background">Experience &amp; Pubs</a>
+        <a href="resumes/Ramanathan_Swaminathan_ML_Resume.pdf" target="_blank" rel="noopener">ML Resume</a>
+        <a href="resumes/Ramanathan_Swaminathan_SWE_Resume.pdf" target="_blank" rel="noopener">SWE Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Georgia Tech M.S. CS (4.0 GPA) &middot; GT DISL Graduate Researcher &middot; Atlanta, GA</p>
+        <h1>Building Reliable ML Systems &amp; Fault-Tolerant Distributed Software</h1>
+        <p class="lead">
+          Graduate researcher under Prof. Ling Liu at Georgia Tech's Distributed Data Intensive Systems Lab (DISL)
+          and Graduate TA for CS 6220 &amp; CS 6675. My work bridges <strong>LLM post-training, fine-tuning safety,
+          and vLLM GPU inference</strong> with <strong>fault-tolerant distributed workflow engines, AIOps observability,
+          and production full-stack systems</strong>.
+        </p>
+
+        <div class="resume-bar" aria-label="Resume downloads">
+          <a class="btn btn-primary" href="resumes/Ramanathan_Swaminathan_ML_Resume.pdf" target="_blank" rel="noopener">
+            ML / AI Engineer Resume (PDF)
+          </a>
+          <a class="btn btn-primary-alt" href="resumes/Ramanathan_Swaminathan_SWE_Resume.pdf" target="_blank" rel="noopener">
+            SWE / Distributed Systems Resume (PDF)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/raman-gatech" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/rswami38" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-secondary" href="https://scholar.google.com/citations?user=N4DCI5wAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="btn btn-secondary" href="mailto:rswaminathan38@gatech.edu">Email</a>
+        </div>
+
+        <div class="track-switcher" role="tablist" aria-label="Recruiting track view">
+          <span class="switcher-label">Recruiting View:</span>
+          <button type="button" class="track-btn active" role="tab" aria-selected="true" data-track="all">All Work (ML + SWE)</button>
+          <button type="button" class="track-btn" role="tab" aria-selected="false" data-track="ml">ML / AI Recruiting</button>
+          <button type="button" class="track-btn" role="tab" aria-selected="false" data-track="swe">SWE / Systems Recruiting</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ML / AI RECRUITING SECTION ================= -->
+    <section id="ml-track" class="section track-section" data-section-track="ml">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Track 01 &middot; Machine Learning, LLM Post-Training &amp; Inference Systems</p>
+            <h2>ML &amp; AI Engineering</h2>
+            <p class="muted">
+              Verified multi-GPU research and reproducible ML-systems benchmarks across LLM fine-tuning safety,
+              RL post-training (SFT/DPO/GRPO), vLLM serving optimization, Mixture-of-Experts routing, and grounded AIOps.
+            </p>
+          </div>
+          <a class="btn btn-sm btn-primary" href="resumes/Ramanathan_Swaminathan_ML_Resume.pdf" target="_blank" rel="noopener">
+            Open ML Resume (PDF) &nearr;
+          </a>
+        </div>
+
+        <article class="featured-card">
+          <div class="featured-meta">
+            <span class="badge badge-research">GT DISL Graduate Research &middot; Advisor: Prof. Ling Liu</span>
+            <span class="badge badge-private">Private Repo (Unpublished Manuscript)</span>
+          </div>
+          <h3>LLM Safety Under Fine-Tuning: Perturbation Geometry, LoRA Adaptation &amp; Safety&ndash;Utility Trade-offs</h3>
+          <p>
+            Designed a controlled 2&times;2 anchor&ndash;derivative LoRA factorial (<code>F/S</code>, <code>F/C</code>,
+            <code>A/S</code>, <code>A/C</code>) spanning <strong>49 cataloged experiment families</strong> across
+            <strong>Qwen3-4B</strong>, <strong>Llama-2-7B</strong>, and <strong>Mistral-7B</strong> on PACE-ICE
+            A100/H100/H200 clusters. Demonstrated that mild-attack harmfulness reductions (e.g., Mistral
+            <strong>11.67% &rarr; 0.33%</strong> under WildGuard) come with severe benign over-refusal
+            (<strong>74.70% &rarr; 94.11%</strong> on XSTest) and SST-2 accuracy drops, while strong-attack contrasts
+            fail to generalize across seeds and HarmBench. Built FP64/FP32/BF16 LoRA factor-gradient audits (96&ndash;108 layers),
+            restored <strong>32/32</strong> exact TF32 replay parity, and ran Booster/Vaccine/Patcher/LoRA-RITE and Gaussian
+            LoRA noise schedule ablations (<strong>&minus;5.22 pp</strong> Booster strong harm vs. +1.30 pp mild harm).
+          </p>
+          <div class="pill-row">
+            <span>PyTorch</span><span>PEFT / LoRA</span><span>WildGuard &amp; Qwen3Guard</span><span>HarmBench &amp; XSTest</span><span>PACE-ICE A100/H100/H200</span>
+          </div>
+        </article>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="card-top">
+              <span class="badge">LLM Inference &amp; Distillation</span>
+              <span class="ci-tag">CI 4/4 &middot; Live</span>
+            </div>
+            <h3>Distill or Optimize? LLM Model &amp; vLLM Runtime Study</h3>
+            <p>
+              Implemented five Llama 8B&rarr;3B teacher&ndash;student distillation strategies and benchmarked
+              10 vLLM serving configurations on H200 GPUs (continuous batching, chunked prefill, prefix caching,
+              async scheduling, 4-bit quantization, speculative decoding).
+            </p>
+            <ul class="metric-list">
+              <li><strong>171 isolated runs</strong> &middot; 34,200 requests (0 failures) &middot; 22.2M tokens</li>
+              <li><strong>11.79&times; throughput</strong> (1.28 &rarr; 15.07 req/s) &amp; <strong>99.23% lower p99</strong> (142.4 s &rarr; 1.10 s) on Llama 3.1-8B</li>
+              <li><strong>18,435 GPU telemetry samples</strong> across 21 hardware counters &amp; 12 figures</li>
+            </ul>
+            <div class="pill-row">
+              <span>vLLM</span><span>PyTorch</span><span>H200 GPU</span><span>Quantization</span><span>Distillation</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary" href="https://raman-gatech.github.io/llm-optimization-study/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/llm-optimization-study" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
+              <span class="badge">LLM Post-Training (RL)</span>
+              <span class="ci-tag">CI Green &middot; Live</span>
+            </div>
+            <h3>Controlled SFT, DPO &amp; GRPO Post-Training for Math &amp; Code</h3>
+            <p>
+              Controlled LoRA (<code>r=64</code>) comparison starting from identical SFT checkpoints on 3,000 Big-Math and
+              KodCode prompts across SmolLM2-1.7B, Gemma 4 E2B, and Gemma 4 E4B with deterministic SymPy and
+              sandboxed unit-test verifiers (500 held-out/domain).
+            </p>
+            <ul class="metric-list">
+              <li>SFT lifts accuracy <strong>+6.0&ndash;7.8 pts</strong> (math) &amp; <strong>+13.7&ndash;16.7 pts</strong> (code; E4B 48.2% &rarr; 61.9%)</li>
+              <li>GRPO largest lift: <strong>+2.7 pts</strong> on SmolLM2 code (44.3% &rarr; 47.0%) vs. &minus;0.2 pts for DPO</li>
+              <li>Diagnosed syntax errors (&lt;1.6%) and ~50% zero-variance GRPO prompt groups</li>
+            </ul>
+            <div class="pill-row">
+              <span>TRL GRPO / DPO</span><span>LoRA</span><span>SmolLM2 &amp; Gemma 4</span><span>SymPy</span><span>Slurm H200/L40S</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary" href="https://raman-gatech.github.io/sft-dpo-grpo-posttraining/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/sft-dpo-grpo-posttraining" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
+              <span class="badge">MoE Systems</span>
+              <span class="ci-tag">CI 3/3 &middot; Live</span>
+            </div>
+            <h3>Mixture-of-Experts Routing &amp; Native Expert Adaptation</h3>
+            <p>
+              Three-stage ML-systems study covering external DeBERTa request routing over Llama-3.1-8B LoRA
+              specialists, GPT-OSS-20B native MoE attention adaptation and calibrated vLLM serving, and
+              resumable FFN/gate training pilots.
+            </p>
+            <ul class="metric-list">
+              <li><strong>1,500 identity-hashed comparison outputs</strong> (500/arm) with matched token hashes</li>
+              <li>Authenticated bounded gateway, automated checkpoint recovery &amp; export calibration</li>
+              <li>Enforced strict evaluation promotion gates preventing unverified regressions</li>
+            </ul>
+            <div class="pill-row">
+              <span>Mixture-of-Experts</span><span>DeBERTa</span><span>Llama-3.1 &amp; GPT-OSS-20B</span><span>vLLM</span><span>FastAPI</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary" href="https://raman-gatech.github.io/Mixture_of_Experts/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/Mixture_of_Experts" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
+              <span class="badge">Grounded Multi-Agent AIOps</span>
+              <span class="ci-tag">CI + CodeQL + Trivy</span>
+            </div>
+            <h3>RootLens — Graph-Grounded Autonomous AIOps Platform</h3>
+            <p>
+              Multi-agent incident diagnosis combining MAD/z-score/EWMA + Isolation Forest anomaly detection,
+              trace-derived causal graph ranking, mandatory stored evidence-UUID citations, and pgvector
+              incident memory isolated strictly as typed priors.
+            </p>
+            <ul class="metric-list">
+              <li><strong>100% Top-1</strong> on 100-case deterministic replay across 20 Chaos Mesh fault families</li>
+              <li><strong>100% evidence precision / 0% hallucinated citations / 0 safety violations</strong> (replay &amp; live)</li>
+              <li>Human-gated Level-1 stateless pod restart + optional OpenAI Responses strict schema</li>
+            </ul>
+            <div class="pill-row">
+              <span>Multi-Agent</span><span>Isolation Forest</span><span>pgvector</span><span>OpenTelemetry</span><span>Chaos Mesh</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary" href="https://raman-gatech.github.io/RootLens/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/RootLens" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SWE / DISTRIBUTED SYSTEMS SECTION ================= -->
+    <section id="swe-track" class="section section-alt track-section" data-section-track="swe">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Track 02 &middot; Distributed Systems, Backend Infrastructure &amp; Full-Stack Engineering</p>
+            <h2>Software Engineering &amp; Distributed Systems</h2>
+            <p class="muted">
+              Production-hardened backend, observability, and full-stack platforms verified with live PostgreSQL/Redis
+              integration tests, Toxiproxy/Chaos Mesh fault injection, Playwright E2E, Terraform, Helm, and CI security gates.
+            </p>
+          </div>
+          <a class="btn btn-sm btn-primary-alt" href="resumes/Ramanathan_Swaminathan_SWE_Resume.pdf" target="_blank" rel="noopener">
+            Open SWE Resume (PDF) &nearr;
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="card-top">
+              <span class="badge badge-swe">Distributed Workflow Engine</span>
+              <span class="ci-tag">CI 5/5 &middot; 7/7 Chaos</span>
+            </div>
+            <h3>Resilio — Fault-Tolerant Distributed Workflow Orchestrator</h3>
+            <p>
+              Durable DAG orchestrator with PostgreSQL authoritative state, Redis Streams transactional outbox,
+              monotonic fencing-token leases, cron schedules, dynamic fan-out, sagas, and a React 19 / React Flow
+              console over a multiplexed WebSocket hub.
+            </p>
+            <ul class="metric-list">
+              <li><strong>+50.95% throughput</strong> (81.1 &rarr; 122.4 tasks/s) &amp; <strong>&minus;90.02% scheduling p95</strong> (4,605 &rarr; 459.7 ms) via batch locking (<code>FOR UPDATE SKIP LOCKED</code>)</li>
+              <li><strong>7/7 live chaos scenarios</strong> (<code>SIGKILL</code>, duplicate <code>XADD</code>, Toxiproxy) &middot; <strong>11.97 s</strong> recovery</li>
+              <li><strong>143 automated tests</strong> (unit, Hypothesis, PG/Redis integration, Vitest, Playwright) + Helm &amp; AWS Terraform</li>
+            </ul>
+            <div class="pill-row">
+              <span>FastAPI</span><span>PostgreSQL</span><span>Redis Streams</span><span>React 19</span><span>Helm &amp; AWS</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary-alt" href="https://raman-gatech.github.io/Resilio/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/Resilio" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
+              <span class="badge badge-swe">Observability &amp; SRE Platform</span>
+              <span class="ci-tag">Signed v1.0.2 &middot; Trivy</span>
+            </div>
+            <h3>RootLens — Cloud-Native AIOps &amp; Guarded Remediation</h3>
+            <p>
+              Async FastAPI + PostgreSQL 18/<code>pgvector</code> platform uniting Prometheus, Tempo, Loki,
+              Grafana, and read-only Kubernetes APIs with bounded retries, atomic execution claims, and
+              strict separation between diagnosis and remediation.
+            </p>
+            <ul class="metric-list">
+              <li><strong>20 Chaos Mesh fault families</strong> &amp; 100 live wall-clock chaos trials with <strong>0 safety violations</strong> (3.08 s mean)</li>
+              <li>Hardened CI: Playwright E2E, live PG18 Alembic upgrade/downgrade, non-root Docker, Bandit, strict <code>pip-audit</code>, Trivy &amp; CodeQL</li>
+              <li>Checked-in AWS Free Tier &amp; OCI Always Free Terraform modules with static budget checks</li>
+            </ul>
+            <div class="pill-row">
+              <span>FastAPI</span><span>PG18 / pgvector</span><span>Kubernetes</span><span>OpenTelemetry</span><span>Terraform</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary-alt" href="https://raman-gatech.github.io/RootLens/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/RootLens" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
+              <span class="badge badge-swe">Full-Stack TypeScript</span>
+              <span class="ci-tag">CI + CodeQL &middot; 90 Tests</span>
+            </div>
+            <h3>Debatrix — Real-Time AI Debate Platform</h3>
+            <p>
+              Full-stack TypeScript platform (React, Express, Apollo GraphQL 5, WebSockets, PostgreSQL/Drizzle,
+              Redis, OpenTelemetry, Pino) featuring durable BullMQ job orchestration, GitHub OAuth, live
+              streaming, and advisory-locked SQL migrations.
+            </p>
+            <ul class="metric-list">
+              <li>Idempotent <strong>BullMQ</strong> turn jobs with exponential retries and recoverable <code>error</code> states</li>
+              <li><strong>90/90 Vitest</strong> unit &amp; HTTP-boundary tests, Zod v4 validation, 0 high/critical prod CVEs</li>
+              <li>Containerized CI smoke gate verifying <code>/readyz</code>, REST &amp; <code>/graphql</code> against live PG16 &amp; Redis 7</li>
+            </ul>
+            <div class="pill-row">
+              <span>TypeScript</span><span>React</span><span>Express</span><span>Apollo GraphQL</span><span>BullMQ &amp; Redis</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary-alt" href="https://raman-gatech.github.io/Debatrix/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/Debatrix" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
+              <span class="badge badge-swe">GPU Serving &amp; Benchmarking</span>
+              <span class="ci-tag">CI 4/4 &middot; Live</span>
+            </div>
+            <h3>Automated vLLM Serving &amp; Telemetry Benchmark Harness</h3>
+            <p>
+              Reproducible GPU serving harness evaluating concurrency, latency percentiles, and 21 hardware
+              telemetry signals across 10 vLLM engine configurations on NVIDIA H200 GPUs.
+            </p>
+            <ul class="metric-list">
+              <li><strong>171 isolated runs</strong> &middot; 34,200 completed requests &middot; <strong>0 failures</strong> &middot; 22.2M tokens</li>
+              <li><strong>11.79&times; higher throughput</strong> &amp; <strong>99.23% lower p99 latency</strong> at 16 req/s vs. serialized control</li>
+              <li>Full CI quality suite, containerized benchmark explorer &amp; CodeQL scanning</li>
+            </ul>
+            <div class="pill-row">
+              <span>vLLM</span><span>Python</span><span>Docker</span><span>GPU Telemetry</span><span>Benchmarking</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary-alt" href="https://raman-gatech.github.io/llm-optimization-study/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/llm-optimization-study" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE, EDUCATION & PUBLICATIONS ================= -->
+    <section id="background" class="section">
+      <div class="container">
+        <h2>Education, Experience &amp; Publications</h2>
+
+        <div class="bg-grid">
+          <article class="info-card">
+            <h3>Education</h3>
+            <p>
+              <strong>Georgia Institute of Technology</strong> (Aug 2025 &ndash; Dec 2027)<br />
+              M.S. in Computer Science (ML Specialization) &middot; <strong>GPA 4.0 / 4.0</strong>
+            </p>
+            <p class="mt-sm">
+              <strong>Anna University</strong> (Aug 2020 &ndash; May 2024)<br />
+              B.E. in Computer Science &amp; Engineering &middot; <strong>GPA 9.20 / 10.0</strong>
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Research &amp; Teaching</h3>
+            <p>
+              <strong>Graduate Researcher, GT DISL</strong> (Aug 2025 &ndash; Present)<br />
+              Advisor: Prof. Ling Liu &middot; LLM fine-tuning safety, LoRA perturbation geometry, and GPU serving systems.
+            </p>
+            <p class="mt-sm">
+              <strong>Graduate TA, CS 6220 &amp; CS 6675</strong> (Aug 2025 &ndash; Present)<br />
+              Mentored <strong>180+ graduate students</strong> in Big Data Systems &amp; Advanced Internet Systems.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Publications &amp; Honors</h3>
+            <p>
+              <strong>5 AI/ML Publications</strong> (4 IEEE conference papers + 1 arXiv preprint) spanning
+              cross-attention medical imaging (<em>VisionNet</em>: 94.8% acc / 96.6% glaucoma recall),
+              network intrusion detection, and ensemble learning.
+            </p>
+            <p class="mt-sm">
+              <strong>ISRO&ndash;IIT Bombay Mapathon Winner</strong> (10,000+ participants) &middot;
+              <a href="https://scholar.google.com/citations?user=N4DCI5wAAAAJ" target="_blank" rel="noopener">View Google Scholar &nearr;</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Ramanathan Swaminathan &middot; Georgia Tech M.S. CS</span>
+      <div class="footer-links">
+        <a href="resumes/Ramanathan_Swaminathan_ML_Resume.pdf" target="_blank" rel="noopener">ML Resume (PDF)</a>
+        <a href="resumes/Ramanathan_Swaminathan_SWE_Resume.pdf" target="_blank" rel="noopener">SWE Resume (PDF)</a>
+        <a href="https://github.com/raman-gatech" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/rswami38" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
