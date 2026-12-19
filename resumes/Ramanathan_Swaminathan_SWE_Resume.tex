@@ -1,8 +1,11 @@
 \documentclass[10pt,letterpaper]{article}
-\usepackage[top=0.38in,bottom=0.38in,left=0.45in,right=0.45in]{geometry}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[top=0.36in,bottom=0.36in,left=0.44in,right=0.44in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
@@ -12,10 +15,15 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \definecolor{linkblue}{HTML}{1D4ED8}
-\hypersetup{colorlinks=true, urlcolor=linkblue}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  pdftitle={Ramanathan Swaminathan - Software Engineer Resume},
+  pdfauthor={Ramanathan Swaminathan}
+}
 
 \titleformat{\section}{\vspace{-6pt}\scshape\raggedright\fontsize{10}{11}\selectfont\bfseries}{}{0em}{}[\color{black}\titlerule\vspace{-4pt}]
-\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=1.2pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt}
 
 \newcommand{\entry}[4]{%
   \vspace{2pt}%
@@ -23,16 +31,16 @@
   \textit{#3} \hfill \textit{#4}\par\vspace{1pt}%
 }
 \newcommand{\proj}[3]{%
-  \vspace{2.5pt}%
+  \vspace{2pt}%
   \textbf{#1} \textbar\ {\footnotesize #2} \hfill \textit{#3}\par\vspace{1pt}%
 }
 
 \begin{document}
-\fontsize{9.2}{11}\selectfont
+\fontsize{9.0}{10.6}\selectfont
 
 % ---------- HEADER ----------
 \begin{center}
-  {\LARGE\bfseries Ramanathan Swaminathan}\\[2.5pt]
+  {\LARGE\bfseries Ramanathan Swaminathan}\\[2pt]
   {\footnotesize
     \href{mailto:rswaminathan38@gatech.edu}{rswaminathan38@gatech.edu} \textbar\
     \href{https://raman-gatech.github.io/?track=swe}{raman-gatech.github.io} \textbar\
@@ -45,51 +53,62 @@
 
 % ---------- EDUCATION ----------
 \section{Education}
-\entry{Georgia Institute of Technology}{Atlanta, GA}{M.S. in Computer Science \textbar\ \textbf{GPA: 4.0/4.0}}{Aug 2025 -- Dec 2027}
+\entry{Georgia Institute of Technology}{Atlanta, GA}{M.S. in Computer Science \textbar\ \textbf{GPA: 4.0/4.0}}{Aug 2025 -- Expected May 2027}
 \entry{Anna University}{Chennai, India}{B.E. in Computer Science and Engineering \textbar\ \textbf{GPA: 9.20/10.0}}{Aug 2020 -- May 2024}
+
+% ---------- RESEARCH & EXPERIENCE ----------
+\section{Research \& Experience}
+\entry{Graduate Researcher --- Distributed Data Intensive Systems Lab (DISL)}{Atlanta, GA}{Georgia Institute of Technology \textbar\ Advisor: Prof. Ling Liu}{Aug 2025 -- Present}
+\begin{itemize}
+  \item Engineered resilient multi-GPU Slurm orchestration controllers, checkpoint recovery pipelines, and automated evaluation grids supporting \textbf{49 LLM safety experiment families} across A100/H100/H200 clusters.
+  \item Built FP64/FP32/BF16 numerical verification suites (96--108 adapter layers) and isolated TF32 replay nondeterminism, restoring \textbf{32/32 exact match} across multi-seed runs.
+\end{itemize}
+
+\entry{Graduate Teaching Assistant --- CS 6220 \& CS 6675}{Atlanta, GA}{Georgia Institute of Technology --- Big Data Systems \& Advanced Internet Systems}{Aug 2025 -- Present}
+\begin{itemize}
+  \item Mentored \textbf{180+ graduate students} in distributed systems (Spark, Hadoop, MapReduce, consensus, fault tolerance, caching); led office hours, architecture reviews, and automated correctness/scalability grading.
+\end{itemize}
 
 % ---------- SOFTWARE ENGINEERING PROJECTS ----------
 \section{Software Engineering Projects}
 \proj{Resilio --- Fault-Tolerant Distributed Workflow Orchestrator}{\href{https://github.com/raman-gatech/Resilio}{GitHub} \textbar\ \href{https://raman-gatech.github.io/Resilio/}{Live}}{May 2026 -- Oct 2026}
 \begin{itemize}
-  \item Architected a durable DAG workflow engine in Python/FastAPI with PostgreSQL authoritative state and Redis Streams delivery via a transactional outbox; built cron scheduling, dynamic fan-out, saga compensation, tenant quotas, and a React 19 / React Flow ops console over a multiplexed WebSocket hub (\texttt{EventStreamHub}).
-  \item Engineered time-bounded worker leases, heartbeats, and monotonic fencing tokens (\texttt{ABANDONED $\to$ SUCCEEDED}); passed \textbf{7/7 live failure-injection scenarios} (scheduler/dispatcher/worker \texttt{SIGKILL}, duplicate \texttt{XADD}, 750 ms Toxiproxy Redis latency, Redis outage, DB contention) with \textbf{11.97 s} kill-to-success / \textbf{1.65 s} reclaim and \textbf{143 automated tests} (75 unit/Hypothesis, 55 PG/Redis integration, 7 Vitest, 6 Playwright E2E).
-  \item Profiled a 6,000-task 1--16 worker benchmark, replacing per-task commits with deterministic batch locking (\texttt{FOR UPDATE SKIP LOCKED}) and atomic \texttt{remaining\_tasks} decrements to boost throughput \textbf{+50.95\%} (81.1 $\to$ 122.4 tasks/s) and cut scheduling p95 \textbf{$-$90.02\%} (4,605 $\to$ 459.7 ms); shipped Helm charts and AWS EC2/ECS Terraform.
+  \item Architected a durable DAG workflow engine in Python/FastAPI with PostgreSQL authoritative state, Redis Streams transactional outbox, cron scheduling, dynamic fan-out, sagas, and a React 19 / React Flow console over WebSockets.
+  \item Built time-bounded leases, heartbeats, and monotonic fencing (\texttt{ABANDONED} to \texttt{SUCCEEDED}); passed \textbf{7/7 live chaos tests} (\texttt{SIGKILL}, duplicate \texttt{XADD}, 750 ms Toxiproxy latency, Redis outage, DB contention) with \textbf{11.97 s} recovery and \textbf{143 automated tests}.
+  \item Replaced per-task commits with batch locking (\texttt{FOR UPDATE SKIP LOCKED}) and atomic \texttt{remaining\_tasks} on 6K tasks, lifting throughput \textbf{+50.95\%} (81.1 to 122.4 tasks/s) and cutting sched p95 \textbf{-90.02\%} (4,605 ms to 459.7 ms); shipped Helm \& Terraform.
 \end{itemize}
 
 \proj{RootLens --- Graph-Grounded AIOps \& Guarded-Remediation Platform}{\href{https://github.com/raman-gatech/RootLens}{GitHub} \textbar\ \href{https://raman-gatech.github.io/RootLens/}{Live}}{May 2026 -- Oct 2026}
 \begin{itemize}
-  \item Built an async FastAPI + PostgreSQL 18/\texttt{pgvector} observability platform integrating OpenTelemetry, Prometheus, Tempo, Loki, Grafana, and read-only Kubernetes APIs with bounded retries, concurrency limits, and immutable evidence-UUID provenance.
-  \item Implemented an independent guarded-remediation engine enforcing named operator approval, atomic execution claims, and a single executable Level-1 stateless pod restart (blocking Level-2/3 mutations); verified across \textbf{20 Chaos Mesh fault families} and \textbf{100 live chaos trials} with \textbf{0 safety violations} and \textbf{100\% evidence precision} (3.08 s mean latency).
-  \item Hardened CI/CD with Playwright Chromium E2E, live PG18 Alembic upgrade/downgrade tests, non-root Docker builds, Bandit, strict \texttt{pip-audit}, Trivy CRITICAL gates, CodeQL, signed releases (\texttt{v1.0.2}), and AWS/OCI Free Tier Terraform.
+  \item Built an async FastAPI + PostgreSQL 18/\texttt{pgvector} observability gateway over OpenTelemetry, Prometheus, Tempo, Loki, Grafana, and read-only Kubernetes APIs with bounded retries, concurrency limits, and immutable evidence-UUID provenance.
+  \item Implemented a guarded-remediation engine enforcing named approval, atomic execution claims, and a single Level-1 stateless pod restart; verified across \textbf{20 Chaos Mesh fault families} and \textbf{100 live trials} with \textbf{0 safety violations} (3.08 s mean).
+  \item Hardened CI/CD with Playwright E2E, live PG18 Alembic upgrade/downgrade tests, non-root Docker images, Bandit, strict \texttt{pip-audit}, Trivy CRITICAL gates, CodeQL, signed releases (\texttt{v1.0.2}), and AWS/OCI Free Tier Terraform.
 \end{itemize}
 
 \proj{Debatrix --- Full-Stack Real-Time AI Debate Platform}{\href{https://github.com/raman-gatech/Debatrix}{GitHub} \textbar\ \href{https://raman-gatech.github.io/Debatrix/}{Live}}{Jan 2026 -- Aug 2026}
 \begin{itemize}
-  \item Built a full-stack TypeScript application (React, Express, Apollo GraphQL 5, WebSockets, PostgreSQL/Drizzle, Redis, OpenTelemetry, Pino) supporting multi-round AI debates, persona CRUD, live streaming, and real-time voting.
-  \item Implemented durable, Redis-safe \textbf{BullMQ} job orchestration with exponential retries and recoverable \texttt{error} states, advisory-locked transactional SQL migrations, Redis caching/rate limiting, Zod v4 validation, and fail-fast production startup checks.
-  \item Delivered \textbf{90/90 Vitest unit \& HTTP-boundary tests}, GitHub OAuth session auth, CodeQL, and a containerized CI smoke gate verifying \texttt{/readyz}, \texttt{/api/debates}, and \texttt{/graphql} against live PostgreSQL 16 and Redis 7.
+  \item Built a full-stack TypeScript platform exposing \textbf{REST, Apollo GraphQL 5, and WebSocket} APIs (React, Express, PostgreSQL/Drizzle, Redis, OpenTelemetry, Pino) for real-time multi-round AI debates, persona CRUD, and live voting.
+  \item Implemented durable, Redis-safe \textbf{BullMQ} job orchestration with exponential retries and recoverable \texttt{error} states, advisory-locked SQL migrations, Redis caching/rate limiting, and Zod schema validation.
+  \item Shipped \textbf{90/90 Vitest unit \& HTTP-boundary tests}, GitHub OAuth session auth, CodeQL, and a containerized CI smoke gate verifying \texttt{/readyz}, REST, and \texttt{/graphql} against live PostgreSQL 16 and Redis 7.
 \end{itemize}
 
-% ---------- RESEARCH & EXPERIENCE ----------
-\section{Research \& Experience}
-\entry{Graduate Researcher --- Distributed Data Intensive Systems Lab (DiSL)}{Atlanta, GA}{Georgia Institute of Technology \textbar\ Advisor: Prof. Ling Liu}{Aug 2025 -- Present}
+\proj{vLLM Serving \& GPU Telemetry Benchmark Harness}{\href{https://github.com/raman-gatech/llm-optimization-study}{GitHub} \textbar\ \href{https://raman-gatech.github.io/llm-optimization-study/}{Live}}{Jan 2026 -- May 2026}
 \begin{itemize}
-  \item Built an automated vLLM serving benchmark and telemetry harness (\href{https://github.com/raman-gatech/llm-optimization-study}{GitHub} \textbar\ \href{https://raman-gatech.github.io/llm-optimization-study/}{Live}) on H200 GPUs executing \textbf{171 isolated runs} (\textbf{34.2K requests}, 0 failures, \textbf{22.2M tokens}, 18.4K telemetry samples) across 10 serving configs; achieved \textbf{11.79$\times$ throughput} and \textbf{99.23\% lower p99 latency} (142.4 s $\to$ 1.10 s) for Llama 3.1-8B at 16 req/s vs.\ serialized control.
-  \item Engineered resilient multi-GPU Slurm scheduling controllers, deterministic TF32 replay verification (32/32 exact match), and automated multi-seed evaluation harnesses across 49 LLM fine-tuning safety experiment families on PACE-ICE clusters.
+  \item Engineered a reproducible GPU serving harness running \textbf{171 isolated H200 runs} (\textbf{34.2K requests}, 0 failures, \textbf{22.2M tokens}, 18.4K telemetry samples) across 10 configs, delivering \textbf{11.79x throughput} and \textbf{99.23\% lower p99} (142.4 s to 1.10 s) vs.\ serial control.
 \end{itemize}
 
-\entry{Graduate Teaching Assistant --- CS 6220 \& CS 6675}{Atlanta, GA}{Georgia Institute of Technology --- Big Data Systems \& Advanced Internet Systems}{Aug 2025 -- Present}
+% ---------- HONORS & PUBLICATIONS ----------
+\section{Honors \& Publications}
 \begin{itemize}
-  \item Mentored \textbf{180+ graduate students} in distributed and data-intensive systems covering Apache Spark, Hadoop, MapReduce, consensus, fault tolerance, caching, and system performance bottleneck debugging.
+  \item \textbf{ISRO--IIT Bombay Mapathon Winner} (10,000+ participants); \textbf{5 Peer-Reviewed AI/ML Publications} (4 IEEE conference papers + 1 arXiv preprint; \href{https://scholar.google.com/citations?user=N4DCI5wAAAAJ}{Google Scholar}).
 \end{itemize}
 
 % ---------- TECHNICAL SKILLS ----------
 \section{Technical Skills}
 \vspace{2pt}
 \textbf{Languages:} Python, TypeScript, JavaScript, C++, SQL, Java, Bash\par\vspace{1pt}
-\textbf{Backend \& Distributed Systems:} FastAPI, Node.js/Express, Apollo GraphQL, WebSockets, PostgreSQL (\texttt{pgvector}, Drizzle, SQLAlchemy, Alembic), Redis, Redis Streams, BullMQ, Transactional Outbox, Lease Fencing, Concurrency Control\par\vspace{1pt}
-\textbf{Cloud, Infra \& Observability:} Docker, Kubernetes, Helm, Terraform (AWS \& OCI), Chaos Mesh, OpenTelemetry, Prometheus, Grafana, Tempo, Loki, GitHub Actions CI/CD, Trivy, CodeQL, Linux\par\vspace{1pt}
-\textbf{ML Systems \& Testing:} PyTorch, vLLM, Hugging Face, React 19, Vite, pytest, Hypothesis, Vitest, Playwright E2E, Toxiproxy
+\textbf{Backend \& Distributed:} FastAPI, Express, GraphQL, WebSockets, PostgreSQL (\texttt{pgvector}, Drizzle, SQLAlchemy), Redis, BullMQ\par\vspace{1pt}
+\textbf{Cloud \& Observability:} Docker, Kubernetes, Helm, Terraform (AWS/OCI), Chaos Mesh, OpenTelemetry, Prometheus, Trivy, CodeQL\par\vspace{1pt}
+\textbf{ML Systems \& Testing:} PyTorch, vLLM, React 19, Vite, pytest, Hypothesis, Vitest, Playwright E2E, Toxiproxy
 
 \end{document}

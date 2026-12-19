@@ -1,8 +1,11 @@
 \documentclass[10pt,letterpaper]{article}
-\usepackage[top=0.38in,bottom=0.38in,left=0.45in,right=0.45in]{geometry}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[top=0.36in,bottom=0.36in,left=0.44in,right=0.44in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
@@ -12,10 +15,15 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \definecolor{linkblue}{HTML}{1D4ED8}
-\hypersetup{colorlinks=true, urlcolor=linkblue}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  pdftitle={Ramanathan Swaminathan - ML Engineer Resume},
+  pdfauthor={Ramanathan Swaminathan}
+}
 
 \titleformat{\section}{\vspace{-6pt}\scshape\raggedright\fontsize{10}{11}\selectfont\bfseries}{}{0em}{}[\color{black}\titlerule\vspace{-4pt}]
-\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=1.2pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt}
 
 \newcommand{\entry}[4]{%
   \vspace{2pt}%
@@ -23,16 +31,16 @@
   \textit{#3} \hfill \textit{#4}\par\vspace{1pt}%
 }
 \newcommand{\proj}[3]{%
-  \vspace{2.5pt}%
+  \vspace{2pt}%
   \textbf{#1} \textbar\ {\footnotesize #2} \hfill \textit{#3}\par\vspace{1pt}%
 }
 
 \begin{document}
-\fontsize{9.2}{11}\selectfont
+\fontsize{9.0}{10.6}\selectfont
 
 % ---------- HEADER ----------
 \begin{center}
-  {\LARGE\bfseries Ramanathan Swaminathan}\\[2.5pt]
+  {\LARGE\bfseries Ramanathan Swaminathan}\\[2pt]
   {\footnotesize
     \href{mailto:rswaminathan38@gatech.edu}{rswaminathan38@gatech.edu} \textbar\
     \href{https://raman-gatech.github.io/?track=ml}{raman-gatech.github.io} \textbar\
@@ -46,55 +54,62 @@
 
 % ---------- EDUCATION ----------
 \section{Education}
-\entry{Georgia Institute of Technology}{Atlanta, GA}{M.S. in Computer Science --- Machine Learning Specialization \textbar\ \textbf{GPA: 4.0/4.0}}{Aug 2025 -- Dec 2027}
+\entry{Georgia Institute of Technology}{Atlanta, GA}{M.S. in Computer Science --- Machine Learning Specialization \textbar\ \textbf{GPA: 4.0/4.0}}{Aug 2025 -- Expected May 2027}
 \entry{Anna University}{Chennai, India}{B.E. in Computer Science and Engineering \textbar\ \textbf{GPA: 9.20/10.0}}{Aug 2020 -- May 2024}
 
 % ---------- RESEARCH & EXPERIENCE ----------
 \section{Research \& Experience}
-\entry{Graduate Researcher --- Distributed Data Intensive Systems Lab (DiSL)}{Atlanta, GA}{Georgia Institute of Technology \textbar\ Advisor: Prof. Ling Liu}{Aug 2025 -- Present}
+\entry{Graduate Researcher --- Distributed Data Intensive Systems Lab (DISL)}{Atlanta, GA}{Georgia Institute of Technology \textbar\ Advisor: Prof. Ling Liu}{Aug 2025 -- Present}
 \begin{itemize}
-  \item Designed a $2\times2$ anchor--derivative LoRA fine-tuning safety study (\texttt{F/S}, \texttt{F/C}, \texttt{A/S}, \texttt{A/C}) across \textbf{49 experiment families} and 3 open LLMs (\textbf{Qwen3-4B, Llama-2-7B, Mistral-7B}) on PACE-ICE A100/H100/H200 GPUs; showed mild-attack harm drops (Mistral \textbf{11.67\% $\to$ 0.33\%}, WildGuard) trade off sharply with benign over-refusal (\textbf{74.70\% $\to$ 94.11\%} XSTest) and SST-2 drops, while strong-attack contrasts fail to transfer across seeds/HarmBench.
-  \item Built FP64/FP32/BF16 LoRA factor-gradient audits (96--108 layers), isolated TF32 replay nondeterminism (restoring \textbf{32/32} exact match), and evaluated Booster, Vaccine, Patcher, LoRA-RITE, and Gaussian LoRA noise schedules (constant noise: \textbf{$-$5.22 pp} Booster strong harm vs.\ +1.30 pp mild harm).
-  \item Engineered an LLM compression \& vLLM serving suite (\href{https://github.com/raman-gatech/llm-optimization-study}{GitHub} \textbar\ \href{https://raman-gatech.github.io/llm-optimization-study/}{Live}): implemented five Llama 8B$\to$3B distillation pipelines and executed \textbf{171 H200 runs} (\textbf{34.2K requests}, 0 failures, \textbf{22.2M tokens}, 18.4K GPU telemetry samples) across 10 serving configs, achieving \textbf{11.79$\times$ throughput} (1.28 $\to$ 15.07 req/s) and \textbf{99.23\% lower p99 latency} (142.4 s $\to$ 1.10 s) for Llama 3.1-8B at 16 req/s vs.\ serialized control.
+  \item Designed a 2x2 LoRA safety factorial crossing factor-offset vs.\ anchored displacement reuse with exact vs.\ surrogate gradients across \textbf{49 experiment families} and 3 LLMs (\textbf{Qwen3-4B, Llama-2-7B, Mistral-7B}) on A100/H100/H200 clusters.
+  \item Showed mild-attack harm drops (Mistral \textbf{11.67\% to 0.33\%}, WildGuard) trade off with severe benign over-refusal (\textbf{74.70\% to 94.11\%} XSTest) and SST-2 accuracy, while strong-attack contrasts fail to generalize across seeds and HarmBench.
+  \item Built FP64/FP32/BF16 LoRA gradient audits (96--108 layers), restored \textbf{32/32} deterministic TF32 replay parity, and evaluated Booster, Vaccine, Patcher, LoRA-RITE, and Gaussian noise schedules (\textbf{-5.22 pp} strong harm vs.\ +1.30 pp mild).
 \end{itemize}
 
 \entry{Graduate Teaching Assistant --- CS 6220 \& CS 6675}{Atlanta, GA}{Georgia Institute of Technology --- Big Data Systems \& Advanced Internet Systems}{Aug 2025 -- Present}
 \begin{itemize}
-  \item Mentored \textbf{180+ graduate students} in large-scale distributed data and ML systems spanning Apache Spark, Hadoop, MapReduce, distributed analytics, caching, CDNs, and performance bottleneck debugging.
+  \item Mentored \textbf{180+ graduate students} in distributed data and ML systems spanning Spark, Hadoop, MapReduce, caching, CDNs, and bottleneck analysis; led office hours, architecture reviews, and automated grading for scalable systems projects.
 \end{itemize}
 
 % ---------- SELECTED AI/ML PROJECTS ----------
 \section{Selected AI/ML Projects}
+\proj{Distill or Optimize? LLM Compression \& vLLM Inference Study}{\href{https://github.com/raman-gatech/llm-optimization-study}{GitHub} \textbar\ \href{https://raman-gatech.github.io/llm-optimization-study/}{Live}}{Jan 2026 -- May 2026}
+\begin{itemize}
+  \item Implemented five Llama 8B-to-3B distillation pipelines (SFT, full-logit, top-k, hidden-state, sequence) and benchmarked 10 vLLM serving configs (continuous batching, chunked prefill, prefix caching, 4-bit quantization, speculative decoding).
+  \item Executed \textbf{171 isolated H200 runs} (\textbf{34.2K requests}, 0 failures, \textbf{22.2M tokens}, 18.4K telemetry samples), achieving \textbf{11.79x throughput} (1.28 to 15.07 req/s) and \textbf{99.23\% lower p99 latency} (142.4 s to 1.10 s) on Llama 3.1-8B vs.\ serialized control.
+\end{itemize}
+
 \proj{Controlled SFT, DPO, and GRPO Post-Training for Math \& Code}{\href{https://github.com/raman-gatech/sft-dpo-grpo-posttraining}{GitHub} \textbar\ \href{https://raman-gatech.github.io/sft-dpo-grpo-posttraining/}{Live}}{Aug 2026 -- Dec 2026}
 \begin{itemize}
-  \item Built a controlled LoRA post-training pipeline (TRL \texttt{GRPOTrainer}/\texttt{DPOTrainer}, $r=64$) initializing DPO and GRPO from identical SFT checkpoints on 3,000 Big-Math and KodCode prompts across \textbf{SmolLM2-1.7B, Gemma 4 E2B, and Gemma 4 E4B} with deterministic SymPy and unit-test verifiers (500 held-out/domain).
-  \item Showed SFT drives the main lift (\textbf{+6.0--7.8 pts} math, \textbf{+13.7--16.7 pts} code; Gemma 4 E4B \textbf{48.2\% $\to$ 61.9\%} code), while DPO/GRPO shift accuracy by $-$1.0 to +2.7 pts (largest RL gain: \textbf{+2.7 pts} GRPO on SmolLM2 code, 44.3\% $\to$ 47.0\%); diagnosed syntax errors falling to 0.8\%--1.6\% and $\sim$50\% zero-variance GRPO groups.
+  \item Built a controlled LoRA (r=64) pipeline with TRL \texttt{GRPOTrainer}/\texttt{DPOTrainer} from identical SFT checkpoints on 3,000 Big-Math and KodCode prompts across \textbf{SmolLM2-1.7B, Gemma 4 E2B, and Gemma 4 E4B} using SymPy and unit-test verifiers.
+  \item Found SFT drives the main lift (\textbf{+6.0--7.8 pts} math, \textbf{+13.7--16.7 pts} code; E4B \textbf{48.2\% to 61.9\%}), while GRPO led RL gains at \textbf{+2.7 pts} on SmolLM2 code (44.3\% to 47.0\%); diagnosed syntax errors (under 1.6\%) and approx.\ 50\% zero-variance groups.
 \end{itemize}
 
 \proj{Mixture-of-Experts Routing \& Native Expert Adaptation}{\href{https://github.com/raman-gatech/Mixture_of_Experts}{GitHub} \textbar\ \href{https://raman-gatech.github.io/Mixture_of_Experts/}{Live}}{Jan 2026 -- Oct 2026}
 \begin{itemize}
-  \item Built a 3-stage ML-systems study spanning external DeBERTa routing over Llama-3.1-8B LoRA specialists, GPT-OSS-20B native MoE attention adaptation and calibrated vLLM serving, and resumable FFN/gate training pilots on PACE-ICE GPUs.
-  \item Shipped an authenticated bounded gateway, automated checkpoint recovery, and \textbf{1,500 identity-hashed frozen comparison outputs} (500/arm); enforced strict evaluation promotion gates to prevent deploying unverified single-seed regressions.
+  \item Built a 3-stage ML-systems study spanning DeBERTa routing over Llama-3.1-8B LoRA specialists, GPT-OSS-20B native MoE attention adaptation with calibrated vLLM serving, and resumable FFN/gate training pilots on Slurm GPUs.
+  \item Delivered an authenticated FastAPI gateway, checkpoint recovery, and a \textbf{1,500-output matched-hash evaluation suite} (500/arm) with automated promotion gates rejecting regressive checkpoints.
 \end{itemize}
 
 \proj{RootLens --- Graph-Grounded Autonomous AIOps Platform}{\href{https://github.com/raman-gatech/RootLens}{GitHub} \textbar\ \href{https://raman-gatech.github.io/RootLens/}{Live}}{May 2026 -- Oct 2026}
 \begin{itemize}
-  \item Architected a multi-agent diagnosis platform over Prometheus, Tempo, Loki, Kubernetes, and PostgreSQL 18/\texttt{pgvector}, combining MAD/z-score/EWMA + Isolation Forest anomaly detection with trace-derived causal graph ranking and mandatory stored evidence-UUID citations (treating \texttt{pgvector} history strictly as typed priors).
-  \item Validated across \textbf{20 Chaos Mesh fault families} (100 incidents): \textbf{100\% Top-1} on deterministic replay and \textbf{100\% evidence precision / 0\% hallucinated citations / 0 safety violations} across both replay and live 100-trial Chaos Mesh runs (3.08 s mean / 4.22 s p95 latency); shipped human-gated Level-1 remediation and CodeQL/Trivy/Bandit CI.
+  \item Architected a multi-agent diagnosis platform over Prometheus, Tempo, Loki, Kubernetes, and PostgreSQL 18/\texttt{pgvector}, pairing MAD/z-score/EWMA + Isolation Forest ranking with trace causal graphs and stored evidence-UUID citations.
+  \item Achieved \textbf{100\% Top-1} vs.\ 20\% alert-only / 78\% single-agent on 100-case replay across \textbf{20 Chaos Mesh fault families}, and \textbf{100\% evidence precision / 0\% hallucinations / 0 safety violations} across 100 live chaos trials (3.08 s mean latency).
 \end{itemize}
 
 % ---------- PUBLICATIONS & HONORS ----------
 \section{Publications \& Honors}
 \begin{itemize}
-  \item \textbf{5 AI/ML Publications} (4 IEEE conference papers + 1 arXiv preprint; \href{https://scholar.google.com/citations?user=N4DCI5wAAAAJ}{Google Scholar}) covering cross-attention medical imaging (\textit{VisionNet}: 94.8\% acc / 96.6\% glaucoma recall on ACRIMA \& Drishti), intrusion detection, and ensemble learning; \textbf{ISRO--IIT Bombay Mapathon Winner} (10,000+ participants).
+  \item \textbf{5 AI/ML Publications} (4 IEEE conference papers + 1 arXiv preprint; \href{https://scholar.google.com/citations?user=N4DCI5wAAAAJ}{Google Scholar}) covering cross-attention medical imaging (\textit{VisionNet}: 94.8\% accuracy / 96.6\% glaucoma recall on ACRIMA \& Drishti), intrusion detection, and ensemble learning.
+  \item \textbf{ISRO--IIT Bombay Mapathon Winner} --- selected among top winners from \textbf{10,000+ participants} nationwide.
 \end{itemize}
 
 % ---------- TECHNICAL SKILLS ----------
 \section{Technical Skills}
 \vspace{2pt}
-\textbf{ML \& Post-Training:} PyTorch, Hugging Face Transformers, TRL (SFT, DPO, GRPO), PEFT/LoRA, Knowledge Distillation, Mixture-of-Experts, Multi-Agent Systems, Anomaly Detection, Vector Search (\texttt{pgvector}), Vision Transformers\par\vspace{1pt}
-\textbf{Inference \& HPC:} vLLM, FSDP/DDP, Quantization, Speculative Decoding, Continuous Batching, Slurm/HPC (A100/H100/H200), GPU Profiling\par\vspace{1pt}
-\textbf{Systems \& Infra:} FastAPI, PostgreSQL, Redis, Docker, Kubernetes, Chaos Mesh, OpenTelemetry, Prometheus, Terraform, Spark, Hadoop, GitHub Actions\par\vspace{1pt}
+\textbf{ML \& Post-Training:} PyTorch, Hugging Face, TRL (SFT/DPO/GRPO), PEFT/LoRA, Distillation, MoE, Multi-Agent, \texttt{pgvector}\par\vspace{1pt}
+\textbf{Inference \& HPC:} vLLM, FSDP/DDP, Quantization, Speculative Decoding, Continuous Batching, Slurm (A100/H100/H200)\par\vspace{1pt}
+\textbf{Systems \& Infra:} FastAPI, PostgreSQL, Redis, Docker, Kubernetes, Chaos Mesh, OpenTelemetry, Prometheus, Terraform, Spark\par\vspace{1pt}
 \textbf{Languages:} Python, C++, TypeScript, JavaScript, SQL, Java, Bash
 
 \end{document}
