@@ -73,16 +73,17 @@
 
 % ---------- SELECTED AI/ML PROJECTS ----------
 \section{Selected AI/ML Projects}
-\proj{Distill or Optimize? LLM Compression \& vLLM Inference Study}{\href{https://github.com/raman-gatech/llm-optimization-study}{GitHub} \textbar\ \href{https://raman-gatech.github.io/llm-optimization-study/}{Live}}{Jan 2026 -- May 2026}
+\proj{VeriRL --- Verifiable Reasoning Post-Training Engine \& RLVR Study}{\href{https://github.com/raman-gatech/VeriRL}{GitHub} \textbar\ \href{https://raman-gatech.github.io/VeriRL/}{Live}}{Aug 2026 -- Dec 2026}
 \begin{itemize}
-  \item Implemented five Llama 8B-to-3B distillation pipelines (SFT, full-logit, top-k, hidden-state, sequence) and benchmarked 10 vLLM serving configs (continuous batching, chunked prefill, prefix caching, 4-bit quantization, speculative decoding).
-  \item Executed \textbf{171 isolated H200 runs} (\textbf{34.2K requests}, 0 failures, \textbf{22.2M tokens}, 18.4K telemetry samples), achieving \textbf{11.79x throughput} (1.28 to 15.07 req/s) and \textbf{99.23\% lower p99 latency} (142.4 s to 1.10 s) on Llama 3.1-8B vs.\ serialized control.
+  \item Built a from-scratch PyTorch RLVR core (\texttt{grpo\_core.py}: k3 KL, Clip-Higher, dynamic sampling) and ran \textbf{46 H200/H100/A100 runs} comparing SFT, DPO, GRPO, Dr.\ GRPO, DAPO, and Full-FT vs.\ LoRA on \textbf{SmolLM2-1.7B} \& \textbf{Gemma 4 E2B/E4B}.
+  \item Lifted Gemma 4 E4B Hard KodCode \textbf{+8.6 pts over SFT} (50.0\%) and HumanEval OOD to \textbf{58.5\%} (+10.4 vs.\ Base, p=0.0137) via DAPO + Clip-Higher; Dr.\ GRPO hit \textbf{64.0\%} KodCode / \textbf{55.3\%} MBPP and reversed cross-domain math forgetting (40.4\% to 44.0\%).
+  \item Curriculum math RLVR raised active groups to \textbf{69.9\%}, lifted \texttt{math2} to \textbf{48.4\%} / GSM8K to \textbf{76.4\%}, and drove \textbf{+5.0 pts OOD on MATH-500} (28.0\% to 33.0\%, p=0.0124); showed LoRA r=64 matches Full-FT RLVR and beats 2-round iterative DPO.
 \end{itemize}
 
-\proj{Controlled SFT, DPO, and GRPO Post-Training for Math \& Code}{\href{https://github.com/raman-gatech/sft-dpo-grpo-posttraining}{GitHub} \textbar\ \href{https://raman-gatech.github.io/sft-dpo-grpo-posttraining/}{Live}}{Aug 2026 -- Dec 2026}
+\proj{Distill or Optimize? LLM Compression \& vLLM Inference Study}{\href{https://github.com/raman-gatech/llm-optimization-study}{GitHub} \textbar\ \href{https://raman-gatech.github.io/llm-optimization-study/}{Live}}{Jan 2026 -- May 2026}
 \begin{itemize}
-  \item Built a controlled LoRA (r=64) pipeline with TRL \texttt{GRPOTrainer}/\texttt{DPOTrainer} from identical SFT checkpoints on 3,000 Big-Math and KodCode prompts across \textbf{SmolLM2-1.7B, Gemma 4 E2B, and Gemma 4 E4B} using SymPy and unit-test verifiers.
-  \item Found SFT drives the main lift (\textbf{+6.0--7.8 pts} math, \textbf{+13.7--16.7 pts} code; E4B \textbf{48.2\% to 61.9\%}), while GRPO led RL gains at \textbf{+2.7 pts} on SmolLM2 code (44.3\% to 47.0\%); diagnosed syntax errors (under 1.6\%) and approx.\ 50\% zero-variance groups.
+  \item Implemented five Llama 8B-to-3B distillation pipelines (SFT, full-logit, top-k, hidden-state, sequence) and benchmarked 10 vLLM serving configs across \textbf{171 H200 runs} (\textbf{34.2K requests}, 0 failures, \textbf{22.2M tokens}, 18.4K telemetry samples).
+  \item Achieved \textbf{11.79x throughput} (1.28 to 15.07 req/s) and \textbf{99.23\% lower p99 latency} (142.4 s to 1.10 s) on Llama 3.1-8B at 16 req/s vs.\ serialized control using continuous batching, chunked prefill, prefix caching, and quantization.
 \end{itemize}
 
 \proj{Mixture-of-Experts Routing \& Native Expert Adaptation}{\href{https://github.com/raman-gatech/Mixture_of_Experts}{GitHub} \textbar\ \href{https://raman-gatech.github.io/Mixture_of_Experts/}{Live}}{Jan 2026 -- Oct 2026}

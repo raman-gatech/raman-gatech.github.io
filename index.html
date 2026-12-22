@@ -97,6 +97,32 @@
         <div class="projects-grid">
           <article class="project-card">
             <div class="card-top">
+              <span class="badge">RLVR Post-Training Engine</span>
+              <span class="ci-tag">46 Runs &middot; CI Green</span>
+            </div>
+            <h3>VeriRL — Verifiable Reasoning Post-Training Engine &amp; RLVR Study</h3>
+            <p>
+              Controlled 46-run RLVR study and standalone from-scratch PyTorch core (<code>grpo_core.py</code>:
+              k3 KL, Clip-Higher, dynamic sampling) comparing SFT, offline/iterative DPO, GRPO, Dr. GRPO,
+              DAPO + Clip-Higher, and Full-FT vs. LoRA across SmolLM2-1.7B and Gemma 4 E2B/E4B on Big-Math &amp; KodCode.
+            </p>
+            <ul class="metric-list">
+              <li><strong>DAPO + Clip-Higher (&beta;=0.005):</strong> <strong>50.0% Hard KodCode</strong> (+8.6 pts over SFT) &amp; <strong>58.5% HumanEval OOD</strong> (+10.4 over Base, p=0.0137)</li>
+              <li><strong>Dr. GRPO:</strong> <strong>64.0% KodCode</strong> / <strong>55.3% MBPP</strong> &amp; reverses SFT cross-domain math forgetting (40.4% &rarr; 44.0%)</li>
+              <li><strong>Curriculum Math RLVR:</strong> 69.9% active groups, <strong>48.4% math2</strong>, 76.4% GSM8K &amp; <strong>+5.0 pts MATH-500 OOD</strong> (p=0.0124); LoRA matches Full-FT &amp; beats 2-round iterative DPO</li>
+            </ul>
+            <div class="pill-row">
+              <span>PyTorch RLVR Core</span><span>GRPO / Dr. GRPO / DAPO</span><span>TRL &amp; LoRA</span><span>Big-Math &amp; KodCode</span><span>H200 / H100 / A100</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm btn-primary" href="https://raman-gatech.github.io/VeriRL/" target="_blank" rel="noopener">Live Showcase</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/VeriRL" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/VeriRL/blob/main/docs/VeriRL_Technical_Report.pdf" target="_blank" rel="noopener">7-Page PDF</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
               <span class="badge">LLM Inference &amp; Distillation</span>
               <span class="ci-tag">CI 4/4 &middot; Live</span>
             </div>
@@ -117,31 +143,6 @@
             <div class="card-actions">
               <a class="btn btn-sm btn-primary" href="https://raman-gatech.github.io/llm-optimization-study/" target="_blank" rel="noopener">Live Showcase</a>
               <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/llm-optimization-study" target="_blank" rel="noopener">GitHub Repo</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="card-top">
-              <span class="badge">LLM Post-Training (RL)</span>
-              <span class="ci-tag">CI Green &middot; Live</span>
-            </div>
-            <h3>Controlled SFT, DPO &amp; GRPO Post-Training for Math &amp; Code</h3>
-            <p>
-              Controlled LoRA (<code>r=64</code>) comparison starting from identical SFT checkpoints on 3,000 Big-Math and
-              KodCode prompts across SmolLM2-1.7B, Gemma 4 E2B, and Gemma 4 E4B with deterministic SymPy and
-              sandboxed unit-test verifiers (500 held-out/domain).
-            </p>
-            <ul class="metric-list">
-              <li>SFT lifts accuracy <strong>+6.0&ndash;7.8 pts</strong> (math) &amp; <strong>+13.7&ndash;16.7 pts</strong> (code; E4B 48.2% &rarr; 61.9%)</li>
-              <li>GRPO largest lift: <strong>+2.7 pts</strong> on SmolLM2 code (44.3% &rarr; 47.0%) vs. &minus;0.2 pts for DPO</li>
-              <li>Diagnosed syntax errors (&lt;1.6%) and ~50% zero-variance GRPO prompt groups</li>
-            </ul>
-            <div class="pill-row">
-              <span>TRL GRPO / DPO</span><span>LoRA</span><span>SmolLM2 &amp; Gemma 4</span><span>SymPy</span><span>Slurm H200/L40S</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-sm btn-primary" href="https://raman-gatech.github.io/sft-dpo-grpo-posttraining/" target="_blank" rel="noopener">Live Showcase</a>
-              <a class="btn btn-sm btn-secondary" href="https://github.com/raman-gatech/sft-dpo-grpo-posttraining" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
           </article>
 
